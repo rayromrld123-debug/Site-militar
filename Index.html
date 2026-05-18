@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEMA RESTRITO</title>
+
+<style>
+body{
+    margin:0;
+    font-family: monospace;
+    background:#05070c;
+    color:#00ff88;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    width:430px;
+    padding:25px;
+    border-radius:15px;
+    border:2px solid #00ff88;
+    background:#0f1722;
+    box-shadow:0 0 25px #00ff8850;
+    text-align:center;
+}
+
+h1{
+    letter-spacing:2px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #00ff88;
+    background:#05070c;
+    color:#00ff88;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#00ff88;
+    color:#05070c;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* DICAS */
+.hint{
+    margin-top:12px;
+    font-size:12px;
+    color:#66ffcc;
+    text-align:left;
+    border-top:1px dashed #00ff88;
+    padding-top:10px;
+}
+
+/* SEGREDO */
+.secret{
+    display:none;
+    margin-top:15px;
+    padding:15px;
+    border:1px dashed #00ff88;
+    border-radius:10px;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>ACESSO MILITAR</h1>
+
+    <input id="user" placeholder="ID do operador">
+    <input id="pass" type="password" placeholder="Código de acesso">
+
+    <button onclick="login()">DESBLOQUEAR</button>
+
+    <p id="res"></p>
+
+    <!-- DICAS CORRIGIDAS -->
+    <div class="hint">
+
+        📡 DADOS INTERCEPTADOS:<br><br>
+
+        🔐 ID DO OPERADOR:<br>
+        • Prefixo obrigatório: <b>cmd_</b><br>
+        • Número gerado por cálculo interno do sistema militar<br>
+        • Fórmula: (2000 - 1990) + (47 × 3)<br>
+        • Resultado sempre inteiro de 3 dígitos no padrão de comando<br><br>
+
+        🔑 CÓDIGO DE ACESSO:<br>
+        • Ano de uma operação secreta chamada “Eclipse Sombria”<br>
+        • O número está entre 1960 e 1970<br>
+        • O último dígito é par<br>
+        • O segundo dígito é maior que o primeiro<br>
+        • O valor representa o início de uma reorganização militar global<br><br>
+
+        ⚠ Sistema detecta tentativas não autorizadas
+
+    </div>
+
+    <!-- SEGREDO -->
+    <div id="secret" class="secret">
+
+        <h3>📡 ACESSO CONCEDIDO</h3>
+
+        <p>Bem-vindo, operador.</p>
+
+        <p>Você entrou no núcleo do sistema militar classificado.</p>
+
+        <p><b>🚨 SPOILER DA PRÓXIMA MISSÃO:</b></p>
+
+        <p>
+        A entidade “Sombra Alfa” ira fazer uma reunião.<br>
+        daqui a alguns dias teremos que interceptar!!
+        </p>
+
+        <p><b>Boa sorte, comandante.</b></p>
+
+    </div>
+
+</div>
+
+<script>
+
+/* LÓGICA DO ID (SEM VAZAR RESPOSTA) */
+function gerarID(){
+
+    let base = 2000;
+    let nivel = 47;
+    let fator = 3;
+
+    let codigo = (base - 1990) + (nivel * fator);
+
+    return "cmd_" + codigo; // cmd_151
+}
+
+const USER = gerarID();
+const PASS = "1964";
+
+function login(){
+
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if(u === USER && p === PASS){
+
+        document.getElementById("secret").style.display = "block";
+        document.getElementById("res").innerText = "";
+
+    } else {
+        document.getElementById("res").innerText = "ACESSO NEGADO";
+    }
+}
+
+</script>
+
+</body>
+</html>
